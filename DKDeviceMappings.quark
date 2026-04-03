@@ -1,0 +1,9 @@
+(
+	name: "DKDeviceMappings",
+	summary: "Constant mappins for audio/MIDI hardware devices",
+	author: "Danny Keig",
+	copyright: "2026",
+	license: "MIT",
+	version: "0.1.0",
+	schelp: "Classes/DKDeviceMappings"
+)

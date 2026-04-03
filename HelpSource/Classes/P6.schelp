@@ -1,0 +1,87 @@
+TITLE:: P6
+summary:: Sequential Prophet-6 MIDI CC and NRPN constants
+categories:: External Control>MIDI
+related:: Classes/DKDeviceMappings, Classes/MIDIdef
+
+DESCRIPTION::
+Prophet-6 MIDI Continuous Controller (CC) and Non-Registered Parameter Number (NRPN) mappings based on the Prophet-6 Operation Manual v2.1.
+
+Provides 76 MIDI CC parameters and 171+ NRPN parameters organized by functional category.
+
+CLASSMETHODS::
+
+METHOD:: cc
+Returns an Event containing all MIDI CC parameter mappings.
+
+METHOD:: nrpn
+Returns an Event containing all NRPN parameter mappings.
+
+ARGUMENT:: step
+Sequencer step number (1-64)
+
+ARGUMENT:: noteNum
+Note number within the step (1-6)
+
+returns:: NRPN number
+
+METHOD:: seqStepVel
+Get NRPN number for a sequencer step velocity.
+
+ARGUMENT:: step
+Sequencer step number (1-64)
+
+ARGUMENT:: noteNum
+Note number within the step (1-6)
+
+returns:: NRPN number
+
+METHOD:: nameChar
+Get NRPN number for a program name character.
+
+ARGUMENT:: charIndex
+Character index (0-19)
+
+returns:: NRPN number
+
+EXAMPLES::
+
+code::
+// Basic usage
+P6.cc.lowpassFreq;           // 102
+P6.nrpn.lowpassFreq;         // 45
+
+// Filter parameters
+P6.cc.lowpassResonance;      // 103
+P6.cc.highpassFreq;          // 106
+
+// Oscillator parameters
+P6.cc.osc1Level;             // 69
+P6.nrpn.osc1PulseWidth;      // 4
+
+// NRPN-only parameters
+P6.nrpn.slop;                // 33
+P6.nrpn.panSpread;           // 63
+
+// Use with MIDIdef
+MIDIOut.connect(0);
+m = MIDIOut(0);
+
+// Control cutoff via CC
+m.control(0, P6.cc.lowpassFreq, 64);
+
+::
+
+SECTION:: Parameter Categories
+
+LIST::
+## Oscillators (osc1*, osc2*, subOscLevel, noiseLevel)
+## Filters (lowpass*, highpass*)
+## Envelopes (vcaEnv*, filterEnv*)
+## LFO (lfo*)
+## Effects (fx1*, fx2*)
+## Modulation (polyMod*, pressure*)
+## Arpeggiator (arp*)
+## Global parameters (master*, midi*)
+::
+
+See the source code for complete parameter list with value ranges.

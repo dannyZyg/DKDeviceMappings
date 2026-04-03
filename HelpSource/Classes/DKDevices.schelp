@@ -1,0 +1,39 @@
+TITLE:: DKDeviceMappings
+summary:: Constants for hardware device properties
+categories:: External Control>MIDI
+related:: Classes/P6, Classes/MIDIdef
+
+DESCRIPTION::
+DKDeviceMappings provides easy access to hardware device mappings for various MIDI and audio devices.
+
+SUBSECTION:: Supported Devices
+LIST::
+## link::Classes/P6:: - Sequential Prophet-6
+::
+
+SUBSECTION:: Design Philosophy
+Each device has its own class (e.g., P6) with relevant accessors depending on
+the type of the device, such as:
+LIST::
+## code::cc:: - MIDI CC numbers (0-127 range, standard MIDI)
+## code::nrpn:: - NRPN numbers (higher resolution, device-specific)
+## code::input:: Audio Inputs by name rather than index
+## code::output:: Audio Outputs by name rather than index
+::
+
+EXAMPLES::
+
+code::
+// Access CC numbers
+P6.cc.lowpassFreq;      // returns 102
+P6.cc.modWheel;         // returns 1
+
+// Access NRPN numbers
+P6.nrpn.lowpassFreq;    // returns 45
+P6.nrpn.slop;           // returns 33
+
+// Use with MIDIdef
+MIDIdef.cc(\cutoff, { |val|
+    "Cutoff: %".format(val).postln;
+}, P6.cc.lowpassFreq);
+::

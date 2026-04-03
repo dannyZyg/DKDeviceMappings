@@ -18,14 +18,6 @@ P6.nrpn.panSpread;           // 63 (NRPN-only parameter)
 
 // ===== HELPER METHODS =====
 
-// Sequencer step note NRPN
-P6.seqStepNote(step: 1, noteNum: 1);    // 256
-P6.seqStepNote(step: 5, noteNum: 2);    // 388
-
-// Sequencer step velocity NRPN
-P6.seqStepVel(step: 1, noteNum: 1);     // 320
-P6.seqStepVel(step: 10, noteNum: 3);    // 585
-
 // Program name character NRPN
 P6.nameChar(0);              // 236 (first character)
 P6.nameChar(10);             // 246 (11th character)

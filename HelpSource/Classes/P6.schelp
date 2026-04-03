@@ -16,25 +16,6 @@ Returns an Event containing all MIDI CC parameter mappings.
 METHOD:: nrpn
 Returns an Event containing all NRPN parameter mappings.
 
-ARGUMENT:: step
-Sequencer step number (1-64)
-
-ARGUMENT:: noteNum
-Note number within the step (1-6)
-
-returns:: NRPN number
-
-METHOD:: seqStepVel
-Get NRPN number for a sequencer step velocity.
-
-ARGUMENT:: step
-Sequencer step number (1-64)
-
-ARGUMENT:: noteNum
-Note number within the step (1-6)
-
-returns:: NRPN number
-
 METHOD:: nameChar
 Get NRPN number for a program name character.
 
@@ -68,6 +49,9 @@ m = MIDIOut(0);
 
 // Control cutoff via CC
 m.control(0, P6.cc.lowpassFreq, 64);
+
+// Program name character NRPN
+P6.nameChar(0);              // 236 (first character)
 
 ::
 

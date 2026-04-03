@@ -1,6 +1,6 @@
 (
 	name: "DKDeviceMappings",
-	summary: "Constant mappins for audio/MIDI hardware devices",
+	summary: "Constant mappings for audio/MIDI hardware devices",
 	author: "Danny Keig",
 	copyright: "2026",
 	license: "MIT",

@@ -14,7 +14,7 @@ Quarks.install("~/path/to/DKDeviceMappings");
 // or
 
 // Install from github
-Quarks.install("");
+Quarks.install("https://github.com/dannyZyg/DKDeviceMappings");
 
 // Recompile class library
 thisProcess.recompile;
